@@ -1,0 +1,22 @@
+Screen {
+    layout: vertical;
+}
+
+#body {
+    height: 1fr;
+}
+
+ChatWindow {
+    width: 2fr;
+    height: 100%;
+}
+
+PlayerStatus {
+    width: 1fr;
+    height: 100%;
+}
+
+#prompt {
+    dock: bottom;
+    margin: 0 1;
+}

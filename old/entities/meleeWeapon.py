@@ -1,4 +1,4 @@
-from item import Item
+from old.entities.item import Item
 
 class MeleeWeapon(Item):
     def __init__(self, item_name: str, item_id: str, weapon_stats: dict, item_rarity: str = "common"):

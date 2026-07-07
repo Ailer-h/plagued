@@ -1,4 +1,4 @@
-from modules.json_tools import get_dict
+from old.modules.json_tools import get_dict
 
 def get_item_list(list_tag: str) -> list | dict | None:
     return get_dict("./data/items.json").get(list_tag, None)

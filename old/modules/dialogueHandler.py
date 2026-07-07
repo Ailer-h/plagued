@@ -1,4 +1,4 @@
-from modules.json_tools import get_dict, update_json
+from old.modules.json_tools import get_dict, update_json
 from time import sleep
 from os import path
 

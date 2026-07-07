@@ -1,4 +1,4 @@
-from modules.json_tools import get_dict
+from old.modules.json_tools import get_dict
 
 classes_path: str = r"data/classes.json"
 

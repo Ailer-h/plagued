@@ -1,5 +1,5 @@
-from item import Item
-from modules.json_tools import get_dict
+from old.entities.item import Item
+from old.modules.json_tools import get_dict
 
 rarities: dict = get_dict("./data/items.json")
 
