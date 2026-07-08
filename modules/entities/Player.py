@@ -1,90 +1,110 @@
-from typing import TypedDict
+from typing import TypedDict, Literal
+
+from modules.entities.PlayerClass import PlayerClass
+
+SKILL_DEFINITIONS: dict[str, tuple[str, ...]] = {
+    "shootRangedWeapon" : ("agi", "str"),
+    "shootFireArm"      : ("agi", "int"),
+    "fightMeelee"       : ("str", "con"),
+    "fightMeeleeWeapon" : ("str", "con", "agi"),
+    "athletics"         : ("con",),
+    "acrobatics"        : ("con", "agi"),
+    "survival"          : ("int", "agi", "str"),
+    "tinker"            : ("int", "agi", "str"),
+    "tatics"            : ("int",),
+    "medicine"          : ("int", "agi"),
+    "investigation"     : ("int", "sns"),
+    "diplomacy"         : ("chr",),
+    "intimidation"      : ("chr", "str"),
+    "furtivity"         : ("agi", "int"),
+}
 
 class PlayerInfo(TypedDict):
     name: str
-    constitution: int
-    intelect: int
-    agility: int
-    charisma: int
-    strength: int
-    senses: int
+    con: int
+    int: int
+    agi: int
+    chr: int
+    str: int
+    sns: int
 
     skills: dict[str, int]
+
+    className: Literal["Fighter", "Hunter", "Survivalist"]
 
 class Player:
 
     def __init__(self):
         
-        self.name
+        self.name = None
 
-        self.constitution = 0
-        self.intelect = 0
-        self.agility = 0
-        self.charisma = 0
-        self.strength = 0
-        self.senses = 0
+        self.hp = 100
+        self.className = None
+
+        self.attributes = {
+            "con": 0,
+            "int": 0,
+            "agi": 0,
+            "chr": 0,
+            "str": 0,
+            "sns": 0
+        }
 
         self.lvl = 1
         
         self.skills = {
-            "shootRangedWeapon" : { "proficiency": 0, "attributes": ("agi", "str") },
-            "shootFireArm"      : { "proficiency": 0, "attributes": ("agi", "int") },
-            "fightMeelee"       : { "proficiency": 0, "attributes": ("str", "con") },
-            "fightMeeleeWeapon" : { "proficiency": 0, "attributes": ("str", "con", "agi") },
-            "athletics"         : { "proficiency": 0, "attributes": ("con",) },
-            "acrobatics"        : { "proficiency": 0, "attributes": ("con", "agi") },
-            "survival"          : { "proficiency": 0, "attributes": ("int", "agi", "str") },
-            "tinker"            : { "proficiency": 0, "attributes": ("int", "agi", "str") },
-            "tatics"            : { "proficiency": 0, "attributes": ("int",) },
-            "medicine"          : { "proficiency": 0, "attributes": ("int", "agi") },
-            "investigation"     : { "proficiency": 0, "attributes": ("int", "sns") },
-            "diplomacy"         : { "proficiency": 0, "attributes": ("chr",) },
-            "intimidation"      : { "proficiency": 0, "attributes": ("chr", "str") },
-            "furtivity"         : { "proficiency": 0, "attributes": ("agi", "int") }
+            skillName: { "proficiency": 0, "attributes": attributes }
+            for skillName, attributes in SKILL_DEFINITIONS.items()
         }
 
     def loadPlayerInfo(self, playerInfo: PlayerInfo) -> None:
 
+        if self.className:
+            raise AttributeError("Player already loaded")
+
         self.name = playerInfo["name"]
 
-        self.constitution = playerInfo["constitution"]
-        self.intelect = playerInfo["intelect"]
-        self.agility = playerInfo["agility"]
-        self.charisma = playerInfo["charisma"]
-        self.strength = playerInfo["strength"]
-        self.senses = playerInfo["senses"]
+        self.attributes["con"] = playerInfo["con"]
+        self.attributes["int"] = playerInfo["int"]
+        self.attributes["agi"] = playerInfo["agi"]
+        self.attributes["chr"] = playerInfo["chr"]
+        self.attributes["str"] = playerInfo["str"]
+        self.attributes["sns"] = playerInfo["sns"]
 
-        for skillName, skillProficiency in playerInfo["skills"].values():
+        # Loads skill proficiencies
+        for skillName, skillProficiency in playerInfo["skills"].items():
             try:
                 self.skills[skillName]["proficiency"] = skillProficiency
             
             except KeyError:
                 continue
-    
-    def getPlayerAttr(self, attrKey: str) -> int:
-        attributes = {
-            "con": self.constitution,
-            "int": self.intelect,
-            "agi": self.agility,
-            "chr": self.charisma,
-            "str": self.strength,
-            "sns": self.senses
-        }
 
-        return attributes.get(attrKey, 0)
+        self.className = playerInfo["className"]
 
+        classPerks = PlayerClass.getClassPerks(self.className)
+
+        self.hp += classPerks["healthIncrease"]
+
+        # Loads bonus attributes
+        for attr, value in classPerks["bonusAttributes"].items():
+            try:
+                self.attributes[attr] += value
+            
+            except KeyError:
+                continue
+            
     def skill_check(self, attributes: tuple, skill_proficiency: int, goal: int, equipment_proficiency: int | None = None) -> True:
 
         if len(attributes) < 1 or len(attributes) > 2:
             raise ValueError("There must be at least one and at max two attributes")
         
         if len(attributes) == 1:
-            main_attr_value: int = self.getPlayerAttr(attributes[0])
+            main_attr_value: int = self.attributes.get(attributes[0], 0)
             secondary_attr_value: int = 0
         
         elif len(attributes) == 2:
-            main_attr_value: int = self.getPlayerAttr(attributes[0])
-            secondary_attr_value: int = self.getPlayerAttr(attributes[1])
+            main_attr_value: int = self.attributes.get(attributes[0], 0)
+            secondary_attr_value: int = self.attributes.get(attributes[1], 0)
 
         if equipment_proficiency:
             roll = skill_proficiency + (equipment_proficiency * main_attr_value) + secondary_attr_value

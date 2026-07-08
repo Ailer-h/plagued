@@ -1,7 +1,8 @@
-*/__pycache__
-/__pycache__
-*/*/__pycache__
+**/__pycache__/
 **/[Tt]est*
+!modules/tests/
+!modules/tests/**
+modules/tests/__pycache__/
 
 notes.*
 

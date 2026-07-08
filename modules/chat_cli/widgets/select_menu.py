@@ -44,6 +44,15 @@ class SelectMenu(Widget, can_focus=True):
             self.menu = menu
             super().__init__()
 
+    class Highlighted(Message):
+        """Posted whenever the highlighted option changes, before it's confirmed."""
+
+        def __init__(self, menu: "SelectMenu", index: int, value: str) -> None:
+            self.menu = menu
+            self.index = index
+            self.value = value
+            super().__init__()
+
     highlighted: reactive[int] = reactive(0)
 
     def __init__(self, options: list[str], *, title: str | None = None, id: str | None = None) -> None:
@@ -63,6 +72,7 @@ class SelectMenu(Widget, can_focus=True):
 
     def watch_highlighted(self, old_index: int, new_index: int) -> None:
         self._refresh_highlight()
+        self.post_message(self.Highlighted(self, new_index, self.options[new_index]))
 
     def _refresh_highlight(self) -> None:
         for index in range(len(self.options)):

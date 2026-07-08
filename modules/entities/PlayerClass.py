@@ -1,10 +1,10 @@
 from dataclasses import dataclass
 
 @dataclass
-class Class:
+class PlayerClass:
 
     classes = {
-        "fighter": {
+        "Fighter": {
             "healthIncrease": 25,
             "bonusAttributes": {
                 "str": 1,
@@ -14,7 +14,7 @@ class Class:
             "baseSkills": [ ("fightMeelee", "fightMeeleeWeapon"), "intimidation" ],
             "skillPoints": 5
         },
-        "hunter": {
+        "Hunter": {
             "healthIncrease": 0,
             "bonusAttributes": {
                 "agi": 1,
@@ -24,7 +24,7 @@ class Class:
             "baseSkills": [ ("shootRangedWeapon", "shootFireArm"), "survival", "furtivity" ],
             "skillPoints": 10
         },
-        "survivalist": {
+        "Survivalist": {
             "healthIncrease": -5,
             "bonusAttributes": {
                 "int": 1,
@@ -38,8 +38,8 @@ class Class:
 
     @staticmethod
     def getClassPerks(playerClass: str) -> dict:
-        
-        if playerClass not in Class.classes:
-            playerClass = "fighter"
-        
-        return Class.classes.get(playerClass)
+
+        if playerClass not in PlayerClass.classes:
+            playerClass = "Fighter"
+
+        return PlayerClass.classes.get(playerClass)
