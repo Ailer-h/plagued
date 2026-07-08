@@ -1,6 +1,6 @@
 from random import randrange
-from modules.WeatherManager import WeatherManager
-from modules.RGNManager import RNGManager as rng
+from modules.Managers.WeatherManager import WeatherManager
+from modules.Managers.RGNManager import RNGManager as rng
 from Types import BiomeWeathers
 
 class Game:

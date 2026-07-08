@@ -1,4 +1,4 @@
-from modules.RGNManager import RNGManager as rng
+from modules.Managers.RGNManager import RNGManager as rng
 from dataclasses import dataclass
 from random import choices, randrange
 
